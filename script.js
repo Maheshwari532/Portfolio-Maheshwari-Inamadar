@@ -336,4 +336,97 @@
     year.textContent = new Date().getFullYear();
   }
 
+  /* ---------- Mobile menu: dim overlay, scroll lock, close on resize ---------- */
+
+  (function () {
+    if (!burger || !links) return;
+
+    const overlay = document.createElement("div");
+    overlay.className = "nav-overlay";
+    document.body.appendChild(overlay);
+
+    const sync = () => {
+      const open = links.classList.contains("open");
+      overlay.classList.toggle("show", open);
+      document.body.classList.toggle("menu-open", open);
+    };
+
+    new MutationObserver(sync).observe(links, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+
+    overlay.addEventListener("click", closeMenu);
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1100) closeMenu();
+    });
+  })();
+
+  /* ---------- Certificate preview (Achievements) ---------- */
+
+  (function () {
+    const box = $("#lightbox");
+    const img = $("#lbImg");
+    const msg = $("#lbMsg");
+    const closeBtn = $("#lbClose");
+
+    if (!box || !img || !msg || !closeBtn) return;
+
+    let lastFocus = null;
+
+    const open = (src, title) => {
+      lastFocus = document.activeElement;
+      msg.hidden = true;
+      img.hidden = false;
+      img.alt = title || "Certificate";
+      img.src = src;
+
+      box.classList.add("show");
+      box.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lb-open");
+      closeBtn.focus();
+    };
+
+    const close = () => {
+      box.classList.remove("show");
+      box.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lb-open");
+
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+
+    img.addEventListener("error", () => {
+      console.warn("Certificate image not found:", img.getAttribute("src"));
+      img.hidden = true;
+      msg.hidden = false;
+    });
+
+    $$("[data-cert]").forEach(a => {
+      a.addEventListener("click", e => {
+        const src = a.getAttribute("href");
+
+        // PDFs open in a new tab; images open in the preview
+        if (/\.pdf($|\?)/i.test(src)) {
+          a.target = "_blank";
+          a.rel = "noopener";
+          return;
+        }
+
+        e.preventDefault();
+        open(src, a.dataset.cert);
+      });
+    });
+
+    closeBtn.addEventListener("click", close);
+
+    box.addEventListener("click", e => {
+      if (e.target === box) close();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && box.classList.contains("show")) close();
+    });
+  })();
+
 })();

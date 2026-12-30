@@ -22,6 +22,8 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#achievements">Achievements</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -213,6 +215,73 @@
       </div>
     </section>
 
+    <!-- SERVICES -->
+    <section id="services" class="section alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Services</span>
+          <h2>What I can <span class="grad">build for you</span></h2>
+        </div>
+        <div class="service-grid">
+          <article class="service reveal">
+            <div class="s-icon">🧑‍💻</div>
+            <h3>Personal Portfolio Websites</h3>
+            <p>A modern, personal website that showcases your skills, projects and story, so recruiters and clients can find and trust you quickly.</p>
+            <ul>
+              <li>Responsive on mobile, tablet and laptop</li>
+              <li>Clean design with smooth, subtle animations</li>
+              <li>Projects, skills and contact sections</li>
+            </ul>
+            <a class="link" href="#contact">Get in touch <i>→</i></a>
+          </article>
+
+          <article class="service reveal" style="--d: 0.1s">
+            <div class="s-icon">🚀</div>
+            <h3>Landing Page Development</h3>
+            <p>Focused, fast single-page websites for a product, event, service or campaign, designed to turn visitors into enquiries.</p>
+            <ul>
+              <li>Mobile-first, fast-loading layouts</li>
+              <li>Clear call-to-action and contact form</li>
+              <li>Built with HTML, CSS and JavaScript</li>
+            </ul>
+            <a class="link" href="#contact">Get in touch <i>→</i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Achievements</span>
+          <h2>Awards &amp; <span class="grad">recognition</span></h2>
+        </div>
+        <div class="ach-grid">
+          <article class="ach reveal">
+            <div class="ach-top"><span class="medal">🏆</span><span class="ach-year">2026-27</span></div>
+            <h3>Best Project Award</h3>
+            <p>Won <b>Best Project</b> at <b>Open Day 2026-27</b>.</p>
+            <a class="cert-btn" href="images/certificates/best-project-open-day-2026-27.jpeg" data-cert="Best Project, Open Day 2026-27">View Certificate <i>→</i></a>
+          </article>
+
+          <article class="ach reveal" style="--d: 0.1s">
+            <div class="ach-top"><span class="medal">🥇</span><span class="ach-year">2025</span></div>
+            <h3>1st Prize, Python Quiz</h3>
+            <p>Won 1st prize in the Python Quiz at <b>Invictus 2k25</b>, a national-level tech fest organized by the Dept. of ECE, BLDEACET, Vijayapura.</p>
+            <a class="cert-btn" href="images/certificates/invictus-2k25-python-quiz.jpeg" data-cert="1st Prize, Python Quiz, Invictus 2k25">View Certificate <i>→</i></a>
+          </article>
+
+          <article class="ach reveal" style="--d: 0.2s">
+            <div class="ach-top"><span class="medal">🥇</span><span class="ach-year">2024</span></div>
+            <h3>1st Prize, Logo Creation</h3>
+            <p>Won 1st prize in Logo Creation at <b>Invictus 2k24</b>, a national-level tech fest organized by the Dept. of CSE, BLDEACET, Vijayapura.</p>
+            <a class="cert-btn" href="images/certificates/invictus-2k24-logo-creation.jpeg" data-cert="1st Prize, Logo Creation, Invictus 2k24">View Certificate <i>→</i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT -->
     <section id="contact" class="section alt">
       <div class="container">
@@ -244,6 +313,15 @@
     <p>© <span id="year"></span> Maheshwari Inamadar. All rights reserved.</p>
     <a href="#home" class="to-top" id="toTop" aria-label="Back to top">↑</a>
   </footer>
+
+  <!-- Certificate preview -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Certificate preview">
+    <div class="lb-box">
+      <button class="lb-close" id="lbClose" aria-label="Close preview">✕</button>
+      <img id="lbImg" alt="" />
+      <p class="lb-msg" id="lbMsg" hidden>This certificate will be uploaded soon.</p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
